@@ -1,6 +1,6 @@
 # Replicating Momentum Crashes
 
-Code for "Replicating Momentum Crashes" (Connor Hipp, 2026), which rebuilds Daniel and Moskowitz (2016, *Journal of Financial Economics*) from raw CRSP data and tests their dynamic momentum strategy out of sample through December 2025.
+Code for "Replicating Momentum Crashes", which rebuilds Daniel and Moskowitz (2016, *Journal of Financial Economics*) from raw CRSP data and tests their dynamic momentum strategy out of sample through 2025:12.
 
 The replication covers their original sample, 1927:01 to 2013:03. The extension runs from 2013:04 to 2025:12 and is split at publication (2016:09).
 
@@ -51,18 +51,18 @@ The raw data is not included. CRSP is licensed through WRDS and cannot be redist
 
 ```
 pip install pandas numpy statsmodels matplotlib wrds
-python pull_crsp.py        # once; asks for your WRDS login
+python pull_crsp.py        # asks for WRDS login
 python build_momentum.py
 python analysis.py
 ```
 
-Each script is also split into `# %%` cells, so it can be run cell by cell in the VS Code Interactive Window. It was tested with Python 3.14, pandas 2.3, NumPy 2.4, statsmodels 0.15 and Matplotlib 3.10.
+Each script is also split, so it can be run cell by cell in VS Code. It was tested with Python 3.14, pandas 2.3, NumPy 2.4, statsmodels 0.15 and Matplotlib 3.10.
 
 ## Construction
 
 The full rulebook is at the top of `build_momentum.py`. In short:
 
-- **Universe:** common shares (share code 10 or 11) on the NYSE, Amex and Nasdaq.
+- **Universe:** common shares (share code 10 or 11) on the NYSE, Amex and NASDAQ.
 - **Signal:** the cumulative return from t-12 through t-2, with at least 8 of the 11 monthly returns.
 - **Portfolios:** deciles on all-firm breakpoints, value-weighted by market cap at the end of t-1. WML is decile 10 minus decile 1.
 - **Bear market:** the cumulative market return over the previous 24 months is negative.
